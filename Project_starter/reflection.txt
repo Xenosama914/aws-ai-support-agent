@@ -1,0 +1,8 @@
+Design Decision
+For this project, I exposed the order-tracker REST API and the refund-processor Lambda function through the AgentCore Gateway using the Model Context Protocol (MCP) instead of placing that logic inside main.py. Keeping external tools behind the Gateway decouples backend business logic from the agent runtime, so I can update API routes or Lambda functions without modifying the core agent code. I also implemented MemoryHook with MemoryClient so customer facts and communication preferences are retrieved before each response and saved automatically after every turn.
+
+Challenge and Resolution
+During testing, calculate_loyalty_discount initially failed with an AccessDeniedException when starting an AgentCore Code Interpreter session, and some CLI commands failed when executed outside the uv environment. To resolve this, I updated the runtime execution role's IAM policy to allow bedrock-agentcore:StartCodeInterpreterSession and related actions, standardized all test invocations with uv run agentcore, and kept a deterministic tier-discount fallback in calculate_loyalty_discount so pricing calculations remain reliable if the sandbox is unavailable.
+
+Production Considerations
+Before deploying this agent to production, the main security priority would be replacing the Gateway's NONE authorizer with OAuth/JWT or IAM authentication and scoping all IAM permissions to least privilege. I would also add human-in-the-loop approval for high-value refunds and configure CloudWatch alarms on error rates, latency, and token usage.
