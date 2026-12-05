@@ -60,7 +60,6 @@ flowchart LR
 └── Project_starter/
     ├── LICENSE.txt
     ├── reflection.txt
-    ├── screenshots/                     # Execution logs & end-to-end test outputs
     └── starter/
         ├── main.py                      # Agent runtime, hooks, RAG, Code Interpreter, Browser & MCP
         ├── setup_permissions.py         # IAM inline policy provisioning script
@@ -126,5 +125,3 @@ uv run agentcore invoke '{"prompt": "I am a Gold member with 4250 points. Calcul
 # Live web access (AgentCore Browser)
 uv run agentcore invoke '{"prompt": "Go to https://www.udacity.com and tell me the page title.", "customer_id": "CUST-123", "session_id": "t6"}'
 ```
-
-Verification screenshots and CloudWatch/Gateway execution logs are archived in `Project_starter/screenshots/`.
